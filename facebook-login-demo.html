@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Facebook Login Example</title>
+</head>
+<body>
+  <h2>Facebook Login Demo</h2>
+
+  <!-- Facebook Login button -->
+  <fb:login-button 
+      scope="public_profile,email" 
+      onlogin="checkLoginState();">
+  </fb:login-button>
+
+  <div id="status"></div>
+
+  <script>
+    // Load the Facebook SDK
+    window.fbAsyncInit = function() {
+      FB.init({
+        appId      : 'YOUR_APP_ID', // replace with your app ID
+        cookie     : true,
+        xfbml      : true,
+        version    : 'v17.0'
+      });
+
+      FB.getLoginStatus(function(response) {
+        statusChangeCallback(response);
+      });
+    };
+
+    (function(d, s, id){
+       var js, fjs = d.getElementsByTagName(s)[0];
+       if (d.getElementById(id)) {return;}
+       js = d.createElement(s); js.id = id;
+       js.src = "https://connect.facebook.net/en_US/sdk.js";
+       fjs.parentNode.insertBefore(js, fjs);
+     }(document, 'script', 'facebook-jssdk'));
+
+    function statusChangeCallback(response) {
+      if (response.status === 'connected') {
+        document.getElementById('status').innerHTML = 'Logged in!';
+      } else {
+        document.getElementById('status').innerHTML = 'Please log in.';
+      }
+    }
+
+    function checkLoginState() {
+      FB.getLoginStatus(function(response) {
+        statusChangeCallback(response);
+      });
+    }
+  </script>
+</body>
+</html>
